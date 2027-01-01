@@ -13,6 +13,16 @@ window.EB=(function(){
     }).catch(function(){return [];});
   }
   function url(a){return /^[\w-]+\.html$/.test(a.page||"")?a.page:"meqale.html?m="+a.slug;}
+  /* paylas duymesi yalniz sahibin brauzerinde: ?paylas=1 acir, ?paylas=0 baglayir */
+  function owner(){
+    var q=new URLSearchParams(location.search).get("paylas");
+    try{
+      if(q==="1")localStorage.setItem("eb_paylas","1");
+      if(q==="0")localStorage.removeItem("eb_paylas");
+      if(q!==null)history.replaceState(null,"",location.pathname);
+      return localStorage.getItem("eb_paylas")==="1";
+    }catch(e){return q==="1";}
+  }
   function article(slug,el){
     function fail(){el.textContent="Yazı tapılmadı.";}
     if(!/^[\w-]+$/.test(slug))return fail();
@@ -20,8 +30,9 @@ window.EB=(function(){
       el.innerHTML=md(t);
       var h=el.querySelector("h1"),c=document.querySelector('link[rel="canonical"]'),p=document.createElement("div");
       if(h)document.title=h.textContent+" | Elchin Behbudov";
+      if(!owner())return;
       p.className="share";
-      p.innerHTML='<p>Yazı faydalı oldusa, həmkarlarınla paylaş.</p><a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(c?c.href:location.href)+'">LinkedIn-də paylaş</a>';
+      p.innerHTML='<p>Bu düyməni yalnız sən görürsən.</p><a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(c?c.href:location.href)+'">LinkedIn-də paylaş</a>';
       el.appendChild(p);
     }).catch(fail);
   }
