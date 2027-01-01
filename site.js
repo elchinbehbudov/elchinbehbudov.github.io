@@ -27,12 +27,47 @@ window.EB=(function(){
       .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,function(m,a,u){return /^\s*javascript:/i.test(u)?"":'<img src="'+u+'" alt="'+a+'">';})
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,function(m,t,u){return '<a href="'+(/^\s*javascript:/i.test(u)?"#":u)+'">'+t+"</a>";});
   }
+  /* Python ucun VS Code Dark+ rengleri */
+  var FLOW=/^(import|from|as|with|try|except|finally|raise|return|yield|if|elif|else|for|while|in|break|continue|pass|assert|async|await|del)$/,
+      WORD=/^(def|class|lambda|and|or|not|is|None|True|False|global|nonlocal)$/,
+      TYPE=/^(str|int|float|bool|list|dict|set|tuple|bytes|object|type)$/;
+  function sp(c,t){return '<span class="'+c+'">'+esc(t)+"</span>";}
+  function pstr(p,q,body){
+    var f=/f/i.test(p),raw=/r/i.test(p),o=p?sp("k",p):"",re=f?/\{\{|\}\}|\{([^{}]*)\}|\\./g:/\\./g,i=0,m;
+    o+=sp("s",q);
+    while((m=re.exec(body))){
+      if(m.index>i)o+=sp("s",body.slice(i,m.index));
+      if(m[1]!==undefined)o+=sp("k","{")+py(m[1])+sp("k","}");
+      else o+=sp(m[0][0]==="\\"&&!raw?"e":"s",m[0]);
+      i=re.lastIndex;
+    }
+    return o+(i<body.length?sp("s",body.slice(i)):"")+sp("s",q);
+  }
+  function py(src){
+    var re=/(#[^\n]*)|([rbfuRBFU]{0,2})("""|\x27\x27\x27)([\s\S]*?)\3|([rbfuRBFU]{0,2})(["\x27])((?:\\.|(?!\6)[^\\\n])*)\6|(\b\d+(?:\.\d+)?\b)|([^\W\d]\w*)/g,o="",i=0,m,prev="";
+    while((m=re.exec(src))){
+      var gap=src.slice(i,m.index);o+=esc(gap);
+      i=re.lastIndex;
+      if(m[1])o+=sp("c",m[1]);
+      else if(m[3])o+=pstr(m[2],m[3],m[4]);
+      else if(m[6])o+=pstr(m[5],m[6],m[7]);
+      else if(m[8])o+=sp("n",m[8]);
+      else{
+        var w=m[9],call=/^\s*\(/.test(src.slice(i)),c="v";
+        if(FLOW.test(w))c="f";else if(WORD.test(w))c="k";
+        else if(prev==="class"||TYPE.test(w)||/^[A-Z]\w*[a-z]/.test(w))c="t";
+        else if(prev==="def"||call)c="d";
+        o+=sp(c,w);prev=w;
+      }
+    }
+    return o+esc(src.slice(i));
+  }
   var LI=/^\s*([-*]|\d+\.)\s+/;
   function md(src){
     var L=src.replace(/\r/g,"").split("\n"),out=[],i=0;
     while(i<L.length){
       var l=L[i],h;
-      if(/^```/.test(l)){var b=[];i++;while(i<L.length&&!/^```/.test(L[i])){b.push(L[i]);i++;}i++;out.push("<pre><code>"+esc(b.join("\n"))+"</code></pre>");continue;}
+      if(/^```/.test(l)){var b=[],lang=l.slice(3).trim().toLowerCase();i++;while(i<L.length&&!/^```/.test(L[i])){b.push(L[i]);i++;}i++;out.push(lang?'<pre class="vs" tabindex="0"><code>'+(lang==="python"?py(b.join("\n")):esc(b.join("\n")))+"</code></pre>":"<pre><code>"+esc(b.join("\n"))+"</code></pre>");continue;}
       if((h=l.match(/^(#{1,3})\s+(.*)/))){out.push("<h"+h[1].length+">"+inline(h[2])+"</h"+h[1].length+">");i++;continue;}
       if(/^---+\s*$/.test(l)){out.push("<hr>");i++;continue;}
       if(/^>\s?/.test(l)){var q=[];while(i<L.length&&/^>\s?/.test(L[i])){q.push(L[i].replace(/^>\s?/,""));i++;}out.push("<blockquote>"+inline(q.join(" "))+"</blockquote>");continue;}
