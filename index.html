@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elchin Behbudov | Şəxsi bloq</title>
 <meta name="description" content="Şəbəkə texnologiyaları Azərbaycan dilində: sadə izah və praktik nümunələr.">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -22,9 +22,13 @@
 <h1>Elchin Behbudov</h1>
 <p class="lead">Senior Network &amp; Collaboration Engineer. Şəbəkə texnologiyaları Azərbaycan dilində: sadə izah və praktik nümunələr.</p>
 <nav class="fabric" aria-label="Mövzular">
-  <div class="spines"><button type="button" aria-pressed="false">Spine 1</button><p id="fab-msg" aria-live="polite">Spine-a klikləyib söndürün, trafikə baxın</p><button type="button" aria-pressed="false">Spine 2</button></div>
+  <svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+    <symbol id="sw-leaf" viewBox="0 0 64 40"><path d="M20 7H54M49 3l5 4-5 4M44 16H10M15 12l-5 4 5 4M20 25H54M49 21l5 4-5 4M44 34H10M15 30l-5 4 5 4"/></symbol>
+    <symbol id="sw-spine" viewBox="0 0 64 40"><circle cx="32" cy="20" r="6"/><path d="M26 16L12 8M12 13V8h6M38 16L52 8M46 8h6v5M26 24L12 32M12 27v5h6M38 24L52 32M46 32h6v-5"/></symbol>
+  </defs></svg>
+  <div class="spines"><button type="button" aria-pressed="false"><svg class="sw" aria-hidden="true"><use href="#sw-spine"/></svg><span>Spine 1</span></button><p id="fab-msg" aria-live="polite">Spine-a klikləyib söndürün, trafikə baxın</p><button type="button" aria-pressed="false"><svg class="sw" aria-hidden="true"><use href="#sw-spine"/></svg><span>Spine 2</span></button></div>
   <div class="links"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><line data-s="0" x1="300" y1="0" x2="100" y2="100" data-k="data-center"/><line data-s="0" x1="300" y1="0" x2="300" y2="100" data-k="automation"/><line data-s="0" x1="300" y1="0" x2="500" y2="100" data-k="collaboration"/><line data-s="0" x1="300" y1="0" x2="700" y2="100" data-k="ai"/><line data-s="0" x1="300" y1="0" x2="900" y2="100" data-k="enterprise"/><line data-s="1" x1="700" y1="0" x2="100" y2="100" data-k="data-center"/><line data-s="1" x1="700" y1="0" x2="300" y2="100" data-k="automation"/><line data-s="1" x1="700" y1="0" x2="500" y2="100" data-k="collaboration"/><line data-s="1" x1="700" y1="0" x2="700" y2="100" data-k="ai"/><line data-s="1" x1="700" y1="0" x2="900" y2="100" data-k="enterprise"/></svg></div>
-  <div class="leaves"><a class="leaf" href="#data-center"><b>Data Center</b><span>Cisco Nexus, Cisco ACI, VXLAN BGP EVPN, NDFC</span></a><a class="leaf" href="#automation"><b>Automation</b><span>Python, Ansible, Terraform, Kubernetes, Git, GitLab CI/CD</span></a><a class="leaf" href="#collaboration"><b>Collaboration</b><span>CUCM, CUBE, SIP, UCCX, Expressway</span></a><a class="leaf" href="#ai"><b>AI</b><span>Şəbəkə işində süni intellekt</span></a><a class="leaf" href="#enterprise"><b>Enterprise</b><span>BGP, OSPF, EIGRP, Multicast, SD-WAN, Palo Alto</span></a></div>
+  <div class="leaves"><a class="leaf" href="#data-center"><svg class="sw" aria-hidden="true"><use href="#sw-leaf"/></svg><b>Data Center</b><span>Cisco Nexus, Cisco ACI, VXLAN BGP EVPN, NDFC</span></a><a class="leaf" href="#automation"><svg class="sw" aria-hidden="true"><use href="#sw-leaf"/></svg><b>Automation</b><span>Python, Ansible, Terraform, Kubernetes, Git, GitLab CI/CD</span></a><a class="leaf" href="#collaboration"><svg class="sw" aria-hidden="true"><use href="#sw-leaf"/></svg><b>Collaboration</b><span>CUCM, CUBE, SIP, UCCX, Expressway</span></a><a class="leaf" href="#ai"><svg class="sw" aria-hidden="true"><use href="#sw-leaf"/></svg><b>AI</b><span>Şəbəkə işində süni intellekt</span></a><a class="leaf" href="#enterprise"><svg class="sw" aria-hidden="true"><use href="#sw-leaf"/></svg><b>Enterprise</b><span>BGP, OSPF, EIGRP, Multicast, SD-WAN, Palo Alto</span></a></div>
 </nav>
 </div></section>
 <section id="yazilar"><div class="wrap">
@@ -64,7 +68,7 @@
 </footer>
 
 
-<script src="site.js?v=5"></script>
+<script src="site.js?v=6"></script>
 <script>
 var C={"video":["Video","Video dərslər və nümayişlər"],"data-center":["Data Center","Cisco Nexus, Cisco ACI, VXLAN BGP EVPN, NDFC"],"automation":["Automation","Python, Ansible, Terraform, Kubernetes, Git, GitLab CI/CD"],"collaboration":["Collaboration","CUCM, CUBE, SIP, UCCX, Expressway"],"ai":["AI","Şəbəkə mühəndisliyində süni intellekt"],"enterprise":["Enterprise","BGP, OSPF, EIGRP, Multicast, SD-WAN, Palo Alto"]};
 document.querySelectorAll(".leaf").forEach(function(a){
