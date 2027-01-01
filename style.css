@@ -103,3 +103,14 @@ footer a:hover{color:var(--text)}
 .alist{display:grid;gap:16px;margin-top:24px}
 .alist a.card:hover{border-color:var(--muted)}
 .back{display:inline-block;color:var(--muted);margin-bottom:24px;font-size:15px}
+
+/* blog */
+.intro{padding:64px 0 8px}
+.intro h1{font-size:clamp(32px,5vw,48px);max-width:18ch;margin-bottom:16px}
+#yazilar{min-height:45vh;scroll-margin-top:110px}
+#haqqimda{scroll-margin-top:110px}
+nav a.on{color:var(--orange)}
+@media(max-width:900px){
+  .bar{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:10px}
+  nav{display:flex;order:3;width:100%;overflow-x:auto;white-space:nowrap}
+}
