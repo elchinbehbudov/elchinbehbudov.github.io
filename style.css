@@ -171,3 +171,9 @@ nav a.on{color:var(--orange)}
 .vs code{font-family:Consolas,"Cascadia Code",Menlo,"DejaVu Sans Mono",monospace;line-height:inherit}
 .vs .f{color:#c586c0}.vs .k{color:#569cd6}.vs .s{color:#ce9178}.vs .e{color:#d7ba7d}.vs .n{color:#b5cea8}
 .vs .c{color:#6a9955}.vs .d{color:#dcdcaa}.vs .t{color:#4ec9b0}.vs .v{color:#9cdcfe}
+
+/* paylas */
+.share{margin-top:48px;padding-top:28px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.prose .share p{margin:0}
+.prose .share .btn{background:#0a66c2;color:#fff;text-decoration:none;line-height:1.5}
+.prose .share .btn:hover{background:#084e96}

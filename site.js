@@ -12,9 +12,22 @@ window.EB=(function(){
         .sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""));});
     }).catch(function(){return [];});
   }
+  function url(a){return /^[\w-]+\.html$/.test(a.page||"")?a.page:"meqale.html?m="+a.slug;}
+  function article(slug,el){
+    function fail(){el.textContent="Yazı tapılmadı.";}
+    if(!/^[\w-]+$/.test(slug))return fail();
+    fetch("meqaleler/"+slug+".md",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+      el.innerHTML=md(t);
+      var h=el.querySelector("h1"),c=document.querySelector('link[rel="canonical"]'),p=document.createElement("div");
+      if(h)document.title=h.textContent+" | Elchin Behbudov";
+      p.className="share";
+      p.innerHTML='<p>Yazı faydalı oldusa, həmkarlarınla paylaş.</p><a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(c?c.href:location.href)+'">LinkedIn-də paylaş</a>';
+      el.appendChild(p);
+    }).catch(fail);
+  }
   function renderList(el,list){
     el.innerHTML=list.map(function(a){
-      return '<a class="card" href="meqale.html?m='+a.slug+'"><h3>'+esc(a.title)+'</h3>'+
+      return '<a class="card" href="'+url(a)+'"><h3>'+esc(a.title)+'</h3>'+
         (a.date?'<span class="meta" style="margin:0">'+fmt(a.date)+'</span>':'')+
         (a.summary?'<p>'+esc(a.summary)+'</p>':'')+'</a>';
     }).join("");
@@ -80,5 +93,5 @@ window.EB=(function(){
     }
     return out.join("\n");
   }
-  return {loadArticles:loadArticles,renderList:renderList,md:md,esc:esc,fmt:fmt};
+  return {loadArticles:loadArticles,renderList:renderList,article:article,url:url,md:md,esc:esc,fmt:fmt};
 })();
