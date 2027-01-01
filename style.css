@@ -119,18 +119,25 @@ nav a.on{color:var(--orange)}
 /* esas sehife: spine-leaf movzu xeritesi */
 [hidden]{display:none!important}
 .fabric{margin-top:28px}
-.spines{display:grid;grid-template-columns:1fr 1fr;padding:0 10%}
-.spines span{justify-self:center;width:150px;text-align:center;padding:9px 0;border-radius:4px;background:#1d3560;color:#b9c8e6;font-weight:600;font-size:15px}
+.spines{display:grid;grid-template-columns:1fr 1fr;padding:0 10%;position:relative}
+.spines button{justify-self:center;width:150px;padding:9px 0;border-radius:4px;border:1px solid #3a5182;background:#1d3560;color:#dbe5f8;font-family:inherit;font-size:15px;font-weight:600;line-height:1.5;cursor:pointer}
+.spines button:hover{border-color:var(--orange)}
+.spines button[aria-pressed="true"]{background:transparent;border-style:dashed;color:var(--muted);text-decoration:line-through}
+.spines p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(230px,22%);text-align:center;font-size:14px;line-height:1.4;color:var(--muted)}
+.links{position:relative}
+.pkt{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--orange);pointer-events:none}
 .fabric svg{display:block;width:100%;height:72px}
 .fabric line{stroke:#3a5182;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.fabric line.live{stroke:#b9642a}
 .fabric line.hot{stroke:var(--orange);stroke-width:2.5}
+.fabric line.down{stroke:#26375b;stroke-width:1.5;stroke-dasharray:4 6}
 .leaves{display:grid;grid-template-columns:repeat(5,1fr)}
 .leaf{margin:0 7px;padding:14px 16px;border-radius:4px;background:var(--panel2);border-top:3px solid var(--blue)}
 .leaf:hover,.leaf:focus-visible{border-top-color:var(--orange)}
 .leaf b{display:block}
 .leaf span{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:4px}
 @media(max-width:860px){
-  .spines,.fabric svg{display:none}
+  .spines,.links{display:none}
   .fabric{margin-top:24px}
   .leaves{grid-template-columns:1fr 1fr;gap:12px}
   .leaf{margin:0}

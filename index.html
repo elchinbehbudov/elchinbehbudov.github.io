@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elchin Behbudov | Şəxsi bloq</title>
 <meta name="description" content="Şəbəkə texnologiyaları Azərbaycan dilində: sadə izah və praktik nümunələr.">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -22,8 +22,8 @@
 <h1>Elchin Behbudov</h1>
 <p class="lead">Senior Network &amp; Collaboration Engineer. Şəbəkə texnologiyaları Azərbaycan dilində: sadə izah və praktik nümunələr.</p>
 <nav class="fabric" aria-label="Mövzular">
-  <div class="spines" aria-hidden="true"><span>Spine 1</span><span>Spine 2</span></div>
-  <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><line x1="300" y1="0" x2="100" y2="100" data-k="data-center"/><line x1="300" y1="0" x2="300" y2="100" data-k="automation"/><line x1="300" y1="0" x2="500" y2="100" data-k="collaboration"/><line x1="300" y1="0" x2="700" y2="100" data-k="ai"/><line x1="300" y1="0" x2="900" y2="100" data-k="enterprise"/><line x1="700" y1="0" x2="100" y2="100" data-k="data-center"/><line x1="700" y1="0" x2="300" y2="100" data-k="automation"/><line x1="700" y1="0" x2="500" y2="100" data-k="collaboration"/><line x1="700" y1="0" x2="700" y2="100" data-k="ai"/><line x1="700" y1="0" x2="900" y2="100" data-k="enterprise"/></svg>
+  <div class="spines"><button type="button" aria-pressed="false">Spine 1</button><p id="fab-msg" aria-live="polite">Spine-a klikləyib söndürün, trafikə baxın</p><button type="button" aria-pressed="false">Spine 2</button></div>
+  <div class="links"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><line data-s="0" x1="300" y1="0" x2="100" y2="100" data-k="data-center"/><line data-s="0" x1="300" y1="0" x2="300" y2="100" data-k="automation"/><line data-s="0" x1="300" y1="0" x2="500" y2="100" data-k="collaboration"/><line data-s="0" x1="300" y1="0" x2="700" y2="100" data-k="ai"/><line data-s="0" x1="300" y1="0" x2="900" y2="100" data-k="enterprise"/><line data-s="1" x1="700" y1="0" x2="100" y2="100" data-k="data-center"/><line data-s="1" x1="700" y1="0" x2="300" y2="100" data-k="automation"/><line data-s="1" x1="700" y1="0" x2="500" y2="100" data-k="collaboration"/><line data-s="1" x1="700" y1="0" x2="700" y2="100" data-k="ai"/><line data-s="1" x1="700" y1="0" x2="900" y2="100" data-k="enterprise"/></svg></div>
   <div class="leaves"><a class="leaf" href="#data-center"><b>Data Center</b><span>Cisco Nexus, Cisco ACI, VXLAN BGP EVPN, NDFC</span></a><a class="leaf" href="#automation"><b>Automation</b><span>Python, Ansible, Terraform, Kubernetes, Git, GitLab CI/CD</span></a><a class="leaf" href="#collaboration"><b>Collaboration</b><span>CUCM, CUBE, SIP, UCCX, Expressway</span></a><a class="leaf" href="#ai"><b>AI</b><span>Şəbəkə işində süni intellekt</span></a><a class="leaf" href="#enterprise"><b>Enterprise</b><span>BGP, OSPF, EIGRP, Multicast, SD-WAN, Palo Alto</span></a></div>
 </nav>
 </div></section>
@@ -64,7 +64,7 @@
 </footer>
 
 
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 <script>
 var C={"video":["Video","Video dərslər və nümayişlər"],"data-center":["Data Center","Cisco Nexus, Cisco ACI, VXLAN BGP EVPN, NDFC"],"automation":["Automation","Python, Ansible, Terraform, Kubernetes, Git, GitLab CI/CD"],"collaboration":["Collaboration","CUCM, CUBE, SIP, UCCX, Expressway"],"ai":["AI","Şəbəkə mühəndisliyində süni intellekt"],"enterprise":["Enterprise","BGP, OSPF, EIGRP, Multicast, SD-WAN, Palo Alto"]};
 document.querySelectorAll(".leaf").forEach(function(a){
@@ -72,9 +72,31 @@ document.querySelectorAll(".leaf").forEach(function(a){
   a.addEventListener("mouseenter",function(){hot(true);});a.addEventListener("mouseleave",function(){hot(false);});
   a.addEventListener("focus",function(){hot(true);});a.addEventListener("blur",function(){hot(false);});
 });
+/* canli fabric: paket leaf -> spine -> leaf gedir, sondurulen spine-dan trafik kecmir */
+(function(){
+  var box=document.querySelector(".links"),btn=document.querySelectorAll(".spines button"),msg=document.getElementById("fab-msg"),
+      up=[true,true],calm=matchMedia("(prefers-reduced-motion:reduce)"),turn=0;
+  function rnd(){return Math.floor(Math.random()*5);}
+  function send(){
+    if(document.hidden||calm.matches||!box.offsetParent||!(up[0]||up[1]))return;
+    var s=up[0]&&up[1]?turn++%2:up[0]?0:1,a=rnd(),b=(a+1+Math.floor(Math.random()*4))%5,p=document.createElement("i");
+    p.className="pkt";p.dataset.s=s;box.appendChild(p);
+    p.animate([{left:10+20*a+"%",top:"100%"},{left:(s?70:30)+"%",top:"0%",offset:.5},{left:10+20*b+"%",top:"100%"}],{duration:2600,easing:"linear"}).onfinish=function(){p.remove();};
+  }
+  btn.forEach(function(b,i){b.addEventListener("click",function(){
+    up[i]=!up[i];b.setAttribute("aria-pressed",String(!up[i]));
+    document.querySelectorAll('.fabric line[data-s="'+i+'"]').forEach(function(l){l.classList.toggle("down",!up[i]);});
+    if(!up[i])box.querySelectorAll('.pkt[data-s="'+i+'"]').forEach(function(p){p.remove();});
+    msg.textContent=up[0]&&up[1]?"Hər iki spine işləyir, trafik bölünür":up[0]||up[1]?"Spine "+(up[0]?2:1)+" söndü, trafik Spine "+(up[0]?1:2)+"-dən keçir":"Hər iki spine söndü, trafik dayandı";
+  });});
+  setInterval(send,650);
+})();
 EB.loadArticles().then(function(all){
   document.querySelectorAll(".leaf").forEach(function(l){
-    if(all.some(function(x){return x.category===l.hash.slice(1);}))return;
+    if(all.some(function(x){return x.category===l.hash.slice(1);})){
+      document.querySelectorAll('.fabric line[data-k="'+l.hash.slice(1)+'"]').forEach(function(n){n.classList.add("live");});
+      return;
+    }
     var t=document.createElement("em");t.textContent="Tezliklə";l.appendChild(t);
   });
   function videos(){
