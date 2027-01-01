@@ -143,4 +143,4 @@ Backup qovluğunu Git ilə izləsən, hər cihazın konfiqurasiya tarixçəsi ha
 
 ## Növbəti yazı
 
-Növbəti yazıda eyni script-i `ThreadPoolExecutor` ilə paralel işlədəcəyəm ki, çox cihazda sürətli olsun. Ondan sonra konfiqurasiya göndərməyə (məsələn, VLAN) keçəcəyəm.
+Növbəti yazıda eyni script-i `ThreadPoolExecutor` ilə işlədəcəyik və `for` loop-dan fərqini izah edəcəyik.
