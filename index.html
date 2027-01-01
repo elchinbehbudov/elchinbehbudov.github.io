@@ -24,7 +24,7 @@
 <nav class="fabric" aria-label="Mövzular">
   <div class="spines" aria-hidden="true"><span>Spine 1</span><span>Spine 2</span></div>
   <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><line x1="300" y1="0" x2="100" y2="100" data-k="data-center"/><line x1="300" y1="0" x2="300" y2="100" data-k="automation"/><line x1="300" y1="0" x2="500" y2="100" data-k="collaboration"/><line x1="300" y1="0" x2="700" y2="100" data-k="ai"/><line x1="300" y1="0" x2="900" y2="100" data-k="enterprise"/><line x1="700" y1="0" x2="100" y2="100" data-k="data-center"/><line x1="700" y1="0" x2="300" y2="100" data-k="automation"/><line x1="700" y1="0" x2="500" y2="100" data-k="collaboration"/><line x1="700" y1="0" x2="700" y2="100" data-k="ai"/><line x1="700" y1="0" x2="900" y2="100" data-k="enterprise"/></svg>
-  <div class="leaves"><a class="leaf" href="#data-center"><b>Data Center</b><span>Nexus, VXLAN BGP EVPN, NDFC</span></a><a class="leaf" href="#automation"><b>Automation</b><span>Python, Ansible, Terraform</span></a><a class="leaf" href="#collaboration"><b>Collaboration</b><span>CUCM, CUBE, UCCX, Expressway</span></a><a class="leaf" href="#ai"><b>AI</b><span>Şəbəkə işində süni intellekt</span></a><a class="leaf" href="#enterprise"><b>Enterprise</b><span>BGP, OSPF, SD-WAN, firewall</span></a></div>
+  <div class="leaves"><a class="leaf" href="#data-center"><b>Data Center</b><span>Cisco Nexus, Cisco ACI, VXLAN BGP EVPN, NDFC</span></a><a class="leaf" href="#automation"><b>Automation</b><span>Python, Ansible, Terraform, Kubernetes</span></a><a class="leaf" href="#collaboration"><b>Collaboration</b><span>CUCM, CUBE, SIP, UCCX, Expressway</span></a><a class="leaf" href="#ai"><b>AI</b><span>Şəbəkə işində süni intellekt</span></a><a class="leaf" href="#enterprise"><b>Enterprise</b><span>BGP, OSPF, EIGRP, Multicast, SD-WAN, Palo Alto</span></a></div>
 </nav>
 </div></section>
 <section id="yazilar"><div class="wrap">
@@ -66,7 +66,7 @@
 
 <script src="site.js"></script>
 <script>
-var C={"video":["Video","Video dərslər və nümayişlər"],"data-center":["Data Center","Nexus, VXLAN BGP EVPN, NDFC"],"automation":["Automation","Python, Ansible, Terraform"],"collaboration":["Collaboration","CUCM, CUBE, Unity, UCCX, Expressway"],"ai":["AI","Şəbəkə mühəndisliyində süni intellekt"],"enterprise":["Enterprise","BGP, OSPF, SD-WAN, firewall"]};
+var C={"video":["Video","Video dərslər və nümayişlər"],"data-center":["Data Center","Cisco Nexus, Cisco ACI, VXLAN BGP EVPN, NDFC"],"automation":["Automation","Python, Ansible, Terraform, Kubernetes"],"collaboration":["Collaboration","CUCM, CUBE, SIP, UCCX, Expressway"],"ai":["AI","Şəbəkə mühəndisliyində süni intellekt"],"enterprise":["Enterprise","BGP, OSPF, EIGRP, Multicast, SD-WAN, Palo Alto"]};
 document.querySelectorAll(".leaf").forEach(function(a){
   function hot(on){document.querySelectorAll('.fabric line[data-k="'+a.hash.slice(1)+'"]').forEach(function(l){l.classList.toggle("hot",on);});}
   a.addEventListener("mouseenter",function(){hot(true);});a.addEventListener("mouseleave",function(){hot(false);});
