@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elçin Behbudov | Şəxsi bloq</title>
+<title>Elchin Behbudov | Şəxsi bloq</title>
 <meta name="description" content="Data center, avtomatlaşdırma, Collaboration, AI və enterprise şəbəkələr üzrə şəxsi bloq.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,16 +11,16 @@
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="./#"><span class="mark">EB</span>Elçin Behbudov</a>
-    <nav aria-label="Əsas menyu"><a href="#data-center">Data Center</a><a href="#automation">Automation</a><a href="#collaboration">Collaboration</a><a href="#ai">AI</a><a href="#enterprise">Enterprise</a><a href="#haqqimda">Haqqımda</a></nav>
+    <a class="brand" href="./#"><span class="mark">EB</span>Elchin Behbudov</a>
+    <nav aria-label="Əsas menyu"><a href="#data-center">Data Center</a><a href="#automation">Automation</a><a href="#collaboration">Collaboration</a><a href="#ai">AI</a><a href="#enterprise">Enterprise</a><a href="#video">Video</a><a href="#haqqimda">Haqqımda</a></nav>
     <a class="btn primary" href="https://www.linkedin.com/in/elcinbehbudov" rel="noopener">LinkedIn</a>
   </div>
 </header>
 
 <main>
 <section class="intro"><div class="wrap">
-<h1>Şəbəkə mühəndisliyi üzrə şəxsi qeydlərim</h1>
-<p class="lead">Data center, avtomatlaşdırma, Collaboration, AI və enterprise şəbəkələr haqqında praktiki yazılar.</p>
+<h1>Elchin Behbudov Tech Blog</h1>
+<p class="lead">Data Center, Collaboration, Automation, AI və Enterprise Infrastructure haqqında praktiki yazılar.</p>
 </div></section>
 <section id="yazilar"><div class="wrap">
 <h2 id="cat-title">Son yazılar</h2><p class="lead" id="cat-desc"></p>
@@ -30,7 +30,7 @@
   <div class="wrap about">
     <div>
       <h2>Haqqımda</h2>
-      <p class="lead">Mən Elçin Behbudov. Bank sektorunda enterprise şəbəkə, data center və Cisco Collaboration infrastrukturunu layihələndirir, qurur və idarə edirəm.</p>
+      <p class="lead">Mən Elchin Behbudov. Bank sektorunda enterprise şəbəkə, data center və Cisco Collaboration infrastrukturunu layihələndirir, qurur və idarə edirəm.</p>
     </div>
     <div>
       <p class="lead" style="margin-bottom:16px">Sertifikatlar</p>
@@ -49,7 +49,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Elçin Behbudov</span>
+    <span>© 2026 Elchin Behbudov</span>
     <a href="https://www.linkedin.com/in/elcinbehbudov" rel="noopener">LinkedIn</a>
   </div>
 </footer>
@@ -57,8 +57,16 @@
 
 <script src="site.js"></script>
 <script>
-var C={"data-center":["Data Center","Nexus, VXLAN BGP EVPN, NDFC"],"automation":["Automation","Python, Ansible, Terraform"],"collaboration":["Collaboration","CUCM, CUBE, Unity, UCCX, Expressway"],"ai":["AI","Şəbəkə mühəndisliyində süni intellekt"],"enterprise":["Enterprise","BGP, OSPF, SD-WAN, firewall"]};
+var C={"video":["Video","Video dərslər və nümayişlər"],"data-center":["Data Center","Nexus, VXLAN BGP EVPN, NDFC"],"automation":["Automation","Python, Ansible, Terraform"],"collaboration":["Collaboration","CUCM, CUBE, Unity, UCCX, Expressway"],"ai":["AI","Şəbəkə mühəndisliyində süni intellekt"],"enterprise":["Enterprise","BGP, OSPF, SD-WAN, firewall"]};
 EB.loadArticles().then(function(all){
+  function videos(){
+    var el=document.getElementById("list");el.innerHTML="";
+    fetch("videolar.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];}).then(function(v){
+      if(location.hash!=="#video")return;
+      v=v.filter(function(x){return /^[\w-]{11}$/.test(x.youtube||"");});
+      el.innerHTML=v.length?v.map(function(x){return '<div class="card"><h3>'+EB.esc(x.title||"")+'</h3><iframe class="vid" src="https://www.youtube-nocookie.com/embed/'+x.youtube+'" title="'+EB.esc(x.title||"Video")+'" allowfullscreen></iframe></div>';}).join(""):'<p class="lead">Videolar tezliklə əlavə olunacaq.</p>';
+    });
+  }
   function show(){
     var k=location.hash.slice(1);
     if(k==="haqqimda")return;
@@ -66,9 +74,9 @@ EB.loadArticles().then(function(all){
     var list=c?all.filter(function(a){return a.category===k;}):all;
     document.getElementById("cat-title").textContent=c?c[0]:"Son yazılar";
     document.getElementById("cat-desc").textContent=c?c[1]:"";
-    EB.renderList(document.getElementById("list"),list);
+    if(k==="video")videos();else EB.renderList(document.getElementById("list"),list);
     var e=document.getElementById("empty");
-    e.hidden=list.length>0;e.textContent=c?"Bu bölmədə hələ yazı yoxdur.":"Hələ yazı yoxdur.";
+    e.hidden=k==="video"||list.length>0;e.textContent=c?"Bu bölmədə hələ yazı yoxdur.":"Hələ yazı yoxdur.";
     document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.hash==="#"+k);});
     if(c)document.getElementById("yazilar").scrollIntoView();
   }
