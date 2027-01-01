@@ -105,7 +105,7 @@ footer a:hover{color:var(--text)}
 .back{display:inline-block;color:var(--muted);margin-bottom:24px;font-size:15px}
 
 /* blog */
-.intro{padding:64px 0 8px}
+.intro{padding:44px 0 0}
 .intro h1{font-size:clamp(32px,5vw,48px);max-width:18ch;margin-bottom:16px;text-wrap:balance}
 #yazilar{scroll-margin-top:110px}
 #haqqimda{scroll-margin-top:110px}
@@ -118,10 +118,10 @@ nav a.on{color:var(--orange)}
 
 /* esas sehife: spine-leaf movzu xeritesi */
 [hidden]{display:none!important}
-.fabric{margin-top:48px}
+.fabric{margin-top:28px}
 .spines{display:grid;grid-template-columns:1fr 1fr;padding:0 10%}
-.spines span{justify-self:center;width:150px;text-align:center;padding:9px 0;border-radius:4px;background:var(--orange);color:#0a1628;font-weight:700;font-size:15px}
-.fabric svg{display:block;width:100%;height:96px}
+.spines span{justify-self:center;width:150px;text-align:center;padding:9px 0;border-radius:4px;background:#1d3560;color:#b9c8e6;font-weight:600;font-size:15px}
+.fabric svg{display:block;width:100%;height:72px}
 .fabric line{stroke:#3a5182;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .fabric line.hot{stroke:var(--orange);stroke-width:2.5}
 .leaves{display:grid;grid-template-columns:repeat(5,1fr)}
@@ -131,7 +131,7 @@ nav a.on{color:var(--orange)}
 .leaf span{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:4px}
 @media(max-width:860px){
   .spines,.fabric svg{display:none}
-  .fabric{margin-top:32px}
+  .fabric{margin-top:24px}
   .leaves{grid-template-columns:1fr 1fr;gap:12px}
   .leaf{margin:0}
   .leaf:last-child{grid-column:1/-1}
@@ -177,3 +177,6 @@ nav a.on{color:var(--orange)}
 .prose .share p{margin:0}
 .prose .share .btn{background:#0a66c2;color:#fff;text-decoration:none;line-height:1.5}
 .prose .share .btn:hover{background:#084e96}
+
+.leaf em{display:block;margin-top:8px;font-style:normal;font-size:13px;color:#b9c8e6}
+#yazilar{padding-top:40px}

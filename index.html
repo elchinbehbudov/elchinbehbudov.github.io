@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elchin Behbudov | Şəxsi bloq</title>
 <meta name="description" content="Data center, avtomatlaşdırma, Collaboration, AI və enterprise şəbəkələr üzrə şəxsi bloq.">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -64,7 +64,7 @@
 </footer>
 
 
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 <script>
 var C={"video":["Video","Video dərslər və nümayişlər"],"data-center":["Data Center","Cisco Nexus, Cisco ACI, VXLAN BGP EVPN, NDFC"],"automation":["Automation","Python, Ansible, Terraform, Kubernetes, Git, GitLab CI/CD"],"collaboration":["Collaboration","CUCM, CUBE, SIP, UCCX, Expressway"],"ai":["AI","Şəbəkə mühəndisliyində süni intellekt"],"enterprise":["Enterprise","BGP, OSPF, EIGRP, Multicast, SD-WAN, Palo Alto"]};
 document.querySelectorAll(".leaf").forEach(function(a){
@@ -73,6 +73,10 @@ document.querySelectorAll(".leaf").forEach(function(a){
   a.addEventListener("focus",function(){hot(true);});a.addEventListener("blur",function(){hot(false);});
 });
 EB.loadArticles().then(function(all){
+  document.querySelectorAll(".leaf").forEach(function(l){
+    if(all.some(function(x){return x.category===l.hash.slice(1);}))return;
+    var t=document.createElement("em");t.textContent="Tezliklə";l.appendChild(t);
+  });
   function videos(){
     var el=document.getElementById("list");el.innerHTML="";
     fetch("videolar.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];}).then(function(v){
