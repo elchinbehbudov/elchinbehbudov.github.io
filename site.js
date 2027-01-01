@@ -104,5 +104,11 @@ window.EB=(function(){
     }
     return out.join("\n");
   }
-  return {loadArticles:loadArticles,renderList:renderList,article:article,url:url,md:md,esc:esc,fmt:fmt};
+  /* "Video dersler" menyusu videolar.json-da ilk video olanda ozu gorunur */
+  var videos=fetch("videolar.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];}).then(function(v){
+    v=(Array.isArray(v)?v:[]).filter(function(x){return x&&/^[\w-]{11}$/.test(x.youtube||"");});
+    var a=document.getElementById("menu-video");if(a)a.hidden=!v.length;
+    return v;
+  });
+  return {videos:videos,loadArticles:loadArticles,renderList:renderList,article:article,url:url,md:md,esc:esc,fmt:fmt};
 })();

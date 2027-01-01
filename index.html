@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elchin Behbudov | Şəxsi bloq</title>
 <meta name="description" content="Şəbəkə texnologiyaları Azərbaycan dilində: sadə izah və praktik nümunələr.">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
 <header>
   <div class="wrap bar">
     <a class="brand" href="./#"><span class="mark">EB</span>Elchin Behbudov</a>
-    <nav aria-label="Əsas menyu"><a href="./#">Ana səhifə</a><a href="#data-center">Data Center</a><a href="#automation">Automation</a><a href="#collaboration">Collaboration</a><a href="#ai">AI</a><a href="#enterprise">Enterprise</a><a href="#video">Video</a><a href="#haqqimda">Haqqımda</a></nav>
+    <nav aria-label="Əsas menyu"><a href="./#">Ana səhifə</a><a href="#data-center">Data Center</a><a href="#automation">Automation</a><a href="#collaboration">Collaboration</a><a href="#ai">AI</a><a href="#enterprise">Enterprise</a><a href="#video" id="menu-video" hidden>Video dərslər</a><a href="#haqqimda">Haqqımda</a></nav>
     <a class="btn primary" href="https://www.linkedin.com/in/elcinbehbudov" rel="noopener">LinkedIn</a>
   </div>
 </header>
@@ -64,9 +64,9 @@
 </footer>
 
 
-<script src="site.js?v=10"></script>
+<script src="site.js?v=11"></script>
 <script>
-var C={"video":["Video","Video dərslər və nümayişlər"],"data-center":["Data Center","Cisco Nexus, Cisco ACI, VXLAN BGP EVPN, NDFC"],"automation":["Automation","Python, Ansible, Terraform, Kubernetes, Git, GitLab CI/CD"],"collaboration":["Collaboration","CUCM, CUBE, SIP, UCCX, Expressway"],"ai":["AI","Şəbəkə mühəndisliyində süni intellekt"],"enterprise":["Enterprise","BGP, OSPF, EIGRP, Multicast, SD-WAN, Palo Alto"]};
+var C={"video":["Video dərslər","Cisco IP Telephony: CUCM, CUBE və SIP addım-addım"],"data-center":["Data Center","Cisco Nexus, Cisco ACI, VXLAN BGP EVPN, NDFC"],"automation":["Automation","Python, Ansible, Terraform, Kubernetes, Git, GitLab CI/CD"],"collaboration":["Collaboration","CUCM, CUBE, SIP, UCCX, Expressway"],"ai":["AI","Şəbəkə mühəndisliyində süni intellekt"],"enterprise":["Enterprise","BGP, OSPF, EIGRP, Multicast, SD-WAN, Palo Alto"]};
 document.querySelectorAll(".leaf").forEach(function(a){
   function hot(on){document.querySelectorAll('.fabric line[data-k="'+a.hash.slice(1)+'"]').forEach(function(l){l.classList.toggle("hot",on);});}
   a.addEventListener("mouseenter",function(){hot(true);});a.addEventListener("mouseleave",function(){hot(false);});
@@ -99,9 +99,8 @@ EB.loadArticles().then(function(all){
   });
   function videos(){
     var el=document.getElementById("list");el.innerHTML="";
-    fetch("videolar.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];}).then(function(v){
+    EB.videos.then(function(v){
       if(location.hash!=="#video")return;
-      v=v.filter(function(x){return /^[\w-]{11}$/.test(x.youtube||"");});
       el.innerHTML=v.length?v.map(function(x){return '<div class="card"><h3>'+EB.esc(x.title||"")+'</h3><iframe class="vid" src="https://www.youtube-nocookie.com/embed/'+x.youtube+'" title="'+EB.esc(x.title||"Video")+'" allowfullscreen></iframe></div>';}).join(""):'<p class="lead">Videolar tezliklə əlavə olunacaq.</p>';
     });
   }
