@@ -120,14 +120,18 @@ nav a.on{color:var(--orange)}
 [hidden]{display:none!important}
 .fabric{margin-top:28px}
 .spines{display:grid;grid-template-columns:1fr 1fr;padding:0 10%;position:relative}
-/* Cisco ikonlari orijinal halinda, ag lovhede: rengini ve formasini deyisme */
-.sw{display:block;background:#fff;border-radius:3px;object-fit:contain}
-.fabric{--spine:#0f8f83;--leaf:#2f6fdb}
-.spines button{justify-self:center;display:flex;align-items:center;justify-content:center;gap:10px;width:158px;padding:4px 14px 4px 4px;border-radius:5px;border:1px solid transparent;background:var(--spine);color:#fff;font-family:inherit;font-size:16px;font-weight:600;line-height:1.5;cursor:pointer}
-.spines .sw{width:50px;height:64px;padding:4px}
-.spines button:hover{border-color:var(--orange)}
-.spines button[aria-pressed="true"]{background:#141f33;border:1px dashed #55647f;color:var(--muted)}
-.spines button[aria-pressed="true"] span{text-decoration:line-through}
+/* Cisco ikonlari orijinal halinda: rengini ve formasini deyisme */
+.sw{display:block;height:auto}
+.spines button{justify-self:center;position:relative;padding:0;border:0;background:none;color:var(--text);font-family:inherit;font-size:14px;line-height:1.35;cursor:pointer}
+.spines span{position:absolute;top:50%;right:calc(100% + 14px);transform:translateY(-50%);white-space:nowrap;text-align:right;color:var(--muted)}
+.spines button:last-child span{right:auto;left:calc(100% + 14px);text-align:left}
+.spines b{display:block;font-size:16px;color:var(--text)}
+.spines .off,.spines [aria-pressed="true"] .on{display:none}
+.spines [aria-pressed="true"] .off{display:block}
+.spines .sw{width:54px}
+.spines button:hover b{color:var(--orange)}
+.spines button[aria-pressed="true"] b{color:var(--muted)}
+.spines button[aria-pressed="true"] b{text-decoration:line-through}
 .spines p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(230px,22%);text-align:center;font-size:14px;line-height:1.4;color:var(--muted)}
 .links{position:relative}
 .pkt{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--orange);pointer-events:none}
@@ -137,9 +141,10 @@ nav a.on{color:var(--orange)}
 .fabric line.hot{stroke:var(--orange);stroke-width:2.5}
 .fabric line.down{stroke:#26375b;stroke-width:1.5;stroke-dasharray:4 6}
 .leaves{display:grid;grid-template-columns:repeat(5,1fr)}
-.leaf{margin:0 7px;padding:0 14px 14px;border-radius:5px;background:var(--panel2);text-align:center}
-.leaf .sw{padding:5px 6px;margin:0 auto 10px;border:2px solid var(--leaf);border-top-width:4px;border-radius:0 0 5px 5px;box-sizing:content-box;width:102px;height:50px}
-.leaf:hover .sw,.leaf:focus-visible .sw{border-color:var(--orange)}
+.leaf{position:relative;isolation:isolate;margin:0 7px;padding:0 14px 16px;text-align:center}
+.leaf::before{content:"";position:absolute;inset:34px 0 0;z-index:-1;background:var(--panel2);border-radius:5px}
+.leaf .sw{width:96px;margin:0 auto 8px}
+.leaf:hover b,.leaf:focus-visible b{color:var(--orange)}
 .leaf b{display:block}
 .leaf span{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:4px}
 @media(max-width:860px){
@@ -192,5 +197,4 @@ nav a.on{color:var(--orange)}
 .prose .share .btn{background:#0a66c2;color:#fff;text-decoration:none;line-height:1.5}
 .prose .share .btn:hover{background:#084e96}
 
-.leaf em{display:block;margin-top:8px;font-style:normal;font-size:13px;color:#b9c8e6}
 #yazilar{padding-top:40px}
