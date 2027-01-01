@@ -22,7 +22,7 @@
 <script>
 var m=new URLSearchParams(location.search).get("m")||"",el=document.getElementById("a");
 function fail(){el.textContent="Yazı tapılmadı.";}
-if(/^[\w-]+$/.test(m))fetch("meqaleler/"+m+".md",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){el.innerHTML=EB.md(t);}).catch(fail);else fail();
+if(/^[\w-]+$/.test(m))fetch("meqaleler/"+m+".md",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){el.innerHTML=EB.md(t);var h=el.querySelector("h1");if(h)document.title=h.textContent+" | Elchin Behbudov";}).catch(fail);else fail();
 </script>
 </body>
 </html>

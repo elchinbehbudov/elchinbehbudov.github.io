@@ -1,6 +1,7 @@
 window.EB=(function(){
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-  function fmt(d){var t=new Date(d);return isNaN(t)?"":t.toLocaleDateString("az",{year:"numeric",month:"long",day:"numeric"});}
+  var AY=["yanvar","fevral","mart","aprel","may","iyun","iyul","avqust","sentyabr","oktyabr","noyabr","dekabr"];
+  function fmt(d){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m&&AY[m[2]-1]?+m[3]+" "+AY[m[2]-1]+" "+m[1]:"";}
   function loadArticles(){
     return fetch("meqaleler/index.json",{cache:"no-cache"}).then(function(r){
       if(!r.ok)return [];

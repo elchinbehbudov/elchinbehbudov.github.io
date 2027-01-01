@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "slug": "netmiko-backup",
+    "title": "Netmiko ilə switch-lərin konfiqurasiyasını avtomatik backup etmək",
+    "date": "2027-01-01",
+    "category": "automation",
+    "summary": "Python və Netmiko ilə bütün switch-lərə qoşulub running-config-i tarixli qovluqda saxlayan sadə script."
+  }
+]
