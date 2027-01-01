@@ -31,7 +31,7 @@
 <h2 id="cat-title">Son yazılar</h2><p class="lead" id="cat-desc"></p>
 <div class="alist" id="list"></div><p class="lead" id="empty" hidden>Bu bölmədə hələ yazı yoxdur.</p>
 </div></section>
-<section id="haqqimda" class="alt"><div class="wrap">
+<section id="haqqimda" class="alt" hidden><div class="wrap">
   <div class="me">
     <img src="foto.jpg" width="325" height="444" alt="Elchin Behbudov">
     <div>
@@ -86,7 +86,7 @@ EB.loadArticles().then(function(all){
     var c=C[k],about=k==="haqqimda";
     document.getElementById("intro").hidden=!!c||about;
     document.getElementById("yazilar").hidden=about;
-    document.getElementById("haqqimda").hidden=!!c;
+    document.getElementById("haqqimda").hidden=!about;
     document.querySelectorAll("header nav a").forEach(function(a){a.classList.toggle("on",(a.hash||"#")==="#"+k);});
     scrollTo(0,0);
     if(about)return;
