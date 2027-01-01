@@ -157,3 +157,11 @@ nav a.on{color:var(--orange)}
   .skills div{grid-template-columns:1fr;gap:4px}
   .two{grid-template-columns:1fr}
 }
+
+/* meqale oxuma sehifesi: aciq, yumsaq fon */
+.oxu{background:#f3f4f1}
+.oxu header{background:#0a1628}
+.oxu .prose{--panel:#e7eae8;--panel2:#e1e5e4;--line:#d0d6d6;--text:#1f2937;--muted:#566173;--blue:#1a5fb4;--orange:#c2560a;color:var(--text);font-size:18px;line-height:1.75}
+.oxu .prose p,.oxu .prose li{color:#2b3544}
+.oxu .prose li{margin-bottom:6px}
+.oxu .prose pre{line-height:1.6}
