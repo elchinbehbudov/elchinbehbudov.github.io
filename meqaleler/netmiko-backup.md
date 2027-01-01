@@ -11,24 +11,12 @@ Bu script cihazlarda heç nə dəyişmir, yalnız oxuyur. Ona görə Netmiko il�
 
 Yazıdakı IP-lər nümunədir: `192.0.2.11`, `192.0.2.12`, `192.0.2.13`. Sən öz labının ünvanlarını yaz.
 
-## Quraşdırma
-
-Hər layihə üçün ayrı virtual mühit açıram:
-
-```
-python -m venv venv
-source venv/bin/activate
-pip install netmiko
-```
-
-Windows-da ikinci sətir `venv\Scripts\activate` olur.
-
 ## Nə etmək istəyirəm
 
 1. Hər cihaza SSH ilə qoşulmaq.
 2. `show running-config` komandasını icra etmək.
 3. Nəticəni `backup/2027-01-05/` kimi tarixli qovluqda, cihazın adı ilə fayla yazmaq.
-4. Bir cihaz çatmasa, qalanları davam etdirmək və sonda hansının alınmadığını göstərmək.
+4. Cihazlardan birinə qoşulmaq alınmasa, script dayanmasın, növbəti cihaza keçsin. Sonda isə hansı cihazın backup-ının alınmadığını göstərsin.
 
 ## Script
 
@@ -145,16 +133,7 @@ diff backup/2027-01-05/nxos-sw1_192.0.2.11.cfg backup/2027-01-06/nxos-sw1_192.0.
 
 Backup qovluğunu Git ilə izləsən, hər cihazın konfiqurasiya tarixçəsi hazır olar.
 
-## Təhlükəsizlik
-
-Backup faylları həssas məlumat saxlayır: hash olunmuş parollar, SNMP community string-lər, IP planı. Buna görə:
-
-- Backup qovluğunu **public GitHub repoya və ya e-poçta qoyma**.
-- Faylları yalnız səlahiyyətli adamların girə biləcəyi yerdə saxla.
-- Yazıda real konfiqurasiya göstərmə, IP və adları dəyişdir.
-- Parolu kodda saxlama, `getpass` və ya mühit dəyişəni işlət.
-
-## Qarşılaşa biləcəyin xətalar
+## Qarşılaşa biləcəyimiz xətalar
 
 - **`NetmikoTimeoutException`:** IP əlçatmazdır, SSH söndürülüb və ya firewall bağlayır. Əvvəl `ping` və `ssh` ilə yoxla.
 - **`NetmikoAuthenticationException`:** istifadəçi adı və ya parol yanlışdır.
