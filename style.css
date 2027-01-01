@@ -20,6 +20,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(10,22,40,.92);backdrop-f
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700}
 .mark{width:26px;height:26px;border-radius:6px;background:var(--orange);display:grid;place-items:center;color:#0a1628;font-weight:800;font-size:14px}
+header nav a,.brand{white-space:nowrap}
 header nav{display:flex;gap:22px;color:var(--muted);font-size:15px}
 nav a:hover{color:var(--text)}
 .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit}
@@ -109,7 +110,7 @@ footer a:hover{color:var(--text)}
 #yazilar{scroll-margin-top:110px}
 #haqqimda{scroll-margin-top:110px}
 nav a.on{color:var(--orange)}
-@media(max-width:900px){
+@media(max-width:1040px){
   .bar{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:10px}
   header nav{display:flex;order:3;width:100%;overflow-x:auto;white-space:nowrap}
 }
