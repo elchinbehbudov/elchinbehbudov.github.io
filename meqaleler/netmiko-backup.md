@@ -1,4 +1,4 @@
-# Netmiko ilə switch-lərin konfiqurasiyasını avtomatik backup etmək
+# Netmiko ilə spine və leaf switch-lərin avtomatik backup-ı
 
 Dəyişiklikdən əvvəl konfiqurasiyanın backup-ını almaq hər şəbəkə mühəndisinin bildiyi qaydadır. Problem ondadır ki, hər switch-ə tək-tək qoşulub `show running-config` nəticəsini fayla köçürmək vaxt aparır, və yorulanda ən çox bunu atlayırsan. Mən bunu labda Python və Netmiko ilə avtomatlaşdırdım: script bütün cihazlara qoşulur, konfiqurasiyanı götürür və tarixli qovluqda saxlayır.
 

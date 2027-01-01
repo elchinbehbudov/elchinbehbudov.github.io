@@ -1,7 +1,7 @@
 [
   {
     "slug": "netmiko-backup",
-    "title": "Netmiko ilə switch-lərin konfiqurasiyasını avtomatik backup etmək",
+    "title": "Netmiko ilə spine və leaf switch-lərin avtomatik backup-ı",
     "date": "2027-01-01",
     "category": "automation",
     "summary": "2 spine və 4 leaf-in running-config-ini Python və Netmiko ilə tarixli qovluqda saxlayan sadə script.",
