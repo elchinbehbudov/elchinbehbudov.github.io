@@ -142,7 +142,7 @@ nav a.on{color:var(--orange)}
 .fabric line.down{stroke:#26375b;stroke-width:1.5;stroke-dasharray:4 6}
 .leaves{display:grid;grid-template-columns:repeat(5,1fr)}
 .leaf{position:relative;isolation:isolate;margin:0 7px;padding:0 14px 16px;text-align:center}
-.leaf::before{content:"";position:absolute;inset:34px 0 0;z-index:-1;background:var(--panel2);border-radius:5px}
+.leaf::before{content:"";position:absolute;inset:24px 0 0;z-index:-1;background:var(--panel2);border-radius:5px}
 .leaf .sw{width:96px;margin:0 auto 8px}
 .leaf:hover b,.leaf:focus-visible b{color:var(--orange)}
 .leaf b{display:block}
